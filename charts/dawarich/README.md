@@ -267,6 +267,8 @@ Create your values.yaml with environment variables (see Configuration section ab
 ### Step 6: Upgrade the Chart
 
 ```bash
+helm repo add dawarich https://blackdark.github.io/helm-charts
+helm repo update
 helm upgrade dawarich dawarich/dawarich -f values.yaml
 ```
 
