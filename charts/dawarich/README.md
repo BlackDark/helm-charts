@@ -62,6 +62,11 @@ env:
       secretKeyRef:
         name: redis-secret
         key: url
+  - name: SECRET_KEY_BASE
+    valueFrom:
+      secretKeyRef:
+        name: dawarich-app
+        key: secretKeyBase
 
 # Optional: Secret key for Rails (if not provided, create the dawarich-app secret manually)
 # secretKeyBase: "<output of: openssl rand -hex 32>"
@@ -214,6 +219,11 @@ env:
       secretKeyRef:
         name: redis-secret
         key: url
+  - name: SECRET_KEY_BASE
+    valueFrom:
+      secretKeyRef:
+        name: dawarich-app
+        key: secretKeyBase
 
 # Optional: let the chart create the dawarich-app secret from a value...
 # secretKeyBase: "<output of: openssl rand -hex 32>"
