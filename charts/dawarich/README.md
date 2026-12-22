@@ -252,7 +252,13 @@ kubectl create secret generic redis-secret \
 
 ### Step 4: Restore Data
 
-Follow [Restore PostgreSQL](#restore-postgresql) against the new pod.
+Name the new pod explicitly. The label lookup in [Restore PostgreSQL](#restore-postgresql) can pick the old pod while both are running.
+
+```bash
+gunzip < backup.sql.gz | \
+  kubectl exec -i <new-postgresql-pod> -- \
+  psql -U dawarich dawarich
+```
 
 ### Step 5: Update Helm Values
 
