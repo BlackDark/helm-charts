@@ -4,7 +4,7 @@ A Helm chart for deploying [Dawarich](https://dawarich.app) - a self-hosted alte
 
 ## Prerequisites
 
-- Kubernetes 1.16+
+- Kubernetes 1.19+ (the Ingress template uses `networking.k8s.io/v1`)
 - Helm 3+
 - **External PostgreSQL 12+** with PostGIS extension
 - **External Redis 6+**
@@ -20,7 +20,7 @@ See [Migration Guide](#migration-from-bitnami-subcharts) below.
 ### 1. Add the Helm Repository
 
 ```bash
-helm repo add dawarich https://your-repo-url
+helm repo add dawarich https://blackdark.github.io/helm-charts
 helm repo update
 ```
 
@@ -62,9 +62,14 @@ env:
       secretKeyRef:
         name: redis-secret
         key: url
+  - name: SECRET_KEY_BASE
+    valueFrom:
+      secretKeyRef:
+        name: dawarich-app
+        key: secretKeyBase
 
-# Optional: Secret key for Rails (if not provided, create manually)
-# secretKeyBase: "generate-a-secure-random-string-here"
+# Optional: Secret key for Rails (if not provided, create the dawarich-app secret manually)
+# secretKeyBase: "<output of: openssl rand -hex 32>"
 ```
 
 ### 3. Install the Chart
@@ -214,12 +219,17 @@ env:
       secretKeyRef:
         name: redis-secret
         key: url
+  - name: SECRET_KEY_BASE
+    valueFrom:
+      secretKeyRef:
+        name: dawarich-app
+        key: secretKeyBase
 
-# Optional: Auto-generate the SECRET_KEY_BASE secret
-# If not provided, create the secret manually:
+# Optional: let the chart create the dawarich-app secret from a value...
+# secretKeyBase: "<output of: openssl rand -hex 32>"
+# ...or create it yourself:
 # kubectl create secret generic dawarich-app \
 #   --from-literal=secretKeyBase=$(openssl rand -hex 32)
-secretKeyBase: "$(openssl rand -hex 32)"
 ```
 
 See [Dawarich documentation](https://dawarich.app) for additional environment variables.
@@ -228,16 +238,9 @@ See [Dawarich documentation](https://dawarich.app) for additional environment va
 
 If you're upgrading from a previous version that used Bitnami subcharts, follow these steps:
 
-### Step 1: Backup Your Data
+### Step 1: Back Up Your Data
 
-```bash
-# Get the PostgreSQL pod name
-kubectl get pods -l app=postgresql
-
-# Create a backup
-kubectl exec -it <postgresql-pod> -- \
-  pg_dump -U dawarich dawarich | gzip > backup.sql.gz
-```
+Follow [Backup PostgreSQL](#backup-postgresql).
 
 ### Step 2: Deploy External Databases
 
@@ -259,11 +262,9 @@ kubectl create secret generic redis-secret \
 
 ### Step 4: Restore Data
 
-```bash
-# Get the new PostgreSQL pod name
-kubectl get pods -l app=postgresql
+Name the new pod explicitly. The label lookup in [Restore PostgreSQL](#restore-postgresql) can pick the old pod while both are running.
 
-# Restore the backup
+```bash
 gunzip < backup.sql.gz | \
   kubectl exec -i <new-postgresql-pod> -- \
   psql -U dawarich dawarich
@@ -276,7 +277,9 @@ Create your values.yaml with environment variables (see Configuration section ab
 ### Step 6: Upgrade the Chart
 
 ```bash
-helm upgrade dawarich ./dawarich -f values.yaml
+helm repo add dawarich https://blackdark.github.io/helm-charts
+helm repo update
+helm upgrade dawarich dawarich/dawarich -f values.yaml
 ```
 
 ## Troubleshooting

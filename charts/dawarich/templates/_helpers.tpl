@@ -1,6 +1,3 @@
-{{/*
-Expand the name of the chart.
-*/}}
 {{- define "dawarich.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
@@ -23,16 +20,10 @@ If release name contains chart name it will be used as a full name.
 {{- end }}
 {{- end }}
 
-{{/*
-Create chart name and version as used by the chart label.
-*/}}
 {{- define "dawarich.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
-{{/*
-Common labels
-*/}}
 {{- define "dawarich.labels" -}}
 helm.sh/chart: {{ include "dawarich.chart" . }}
 {{ include "dawarich.selectorLabels" . }}
@@ -51,9 +42,6 @@ app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
-{{/*
-Selector labels
-*/}}
 {{- define "dawarich.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "dawarich.fullname" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
@@ -64,9 +52,6 @@ app.kubernetes.io/name: {{ include "dawarich.fullname" . | printf "%s-sidekiq" }
 app.kubernetes.io/instance: {{ .Release.Name | printf "%s-sidekiq" }}
 {{- end }}
 
-{{/*
-Create the name of the service account to use
-*/}}
 {{- define "dawarich.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create }}
 {{- default (include "dawarich.fullname" .) .Values.serviceAccount.name }}
@@ -152,9 +137,6 @@ Create the name of the service account to use
 - configMapRef:
     name: {{ include "dawarich.fullname" . }}-config
 {{- end }}
-
-
-
 
 {{- define "dawarich.env" -}}
 {{- range $item := .Values.env }}

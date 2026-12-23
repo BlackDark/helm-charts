@@ -205,7 +205,6 @@ persistence:
 
 # Database configuration via environment variables
 # Provide DATABASE_HOST, DATABASE_PASSWORD, REDIS_URL etc. via the env array below
-# or use existingEnvSecret to reference an existing Kubernetes secret
 # See examples in README.md for detailed instructions
 
 # This is for the secretes for pulling an image from a private repository more information can be found here: https://kubernetes.io/docs/tasks/configure-pod-container/pull-image-private-registry/

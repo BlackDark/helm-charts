@@ -1,6 +1,3 @@
-{{/*
-Expand the name of the chart.
-*/}}
 {{- define "yamtrack.name" -}}
 {{- default .Chart.Name .Values.nameOverride | trunc 63 | trimSuffix "-" }}
 {{- end }}
@@ -21,16 +18,10 @@ Create a default fully qualified app name.
 {{- end }}
 {{- end }}
 
-{{/*
-Create chart name and version as used by the chart label.
-*/}}
 {{- define "yamtrack.chart" -}}
 {{- printf "%s-%s" .Chart.Name .Chart.Version | replace "+" "_" | trunc 63 | trimSuffix "-" }}
 {{- end }}
 
-{{/*
-Common labels
-*/}}
 {{- define "yamtrack.labels" -}}
 helm.sh/chart: {{ include "yamtrack.chart" . }}
 {{ include "yamtrack.selectorLabels" . }}
@@ -40,17 +31,11 @@ app.kubernetes.io/version: {{ .Chart.AppVersion | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
-{{/*
-Selector labels
-*/}}
 {{- define "yamtrack.selectorLabels" -}}
 app.kubernetes.io/name: {{ include "yamtrack.name" . }}
 app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
-{{/*
-Create the name of the service account to use
-*/}}
 {{- define "yamtrack.serviceAccountName" -}}
 {{- if .Values.serviceAccount.create }}
 {{- default (include "yamtrack.fullname" .) .Values.serviceAccount.name }}
@@ -59,9 +44,6 @@ Create the name of the service account to use
 {{- end }}
 {{- end }}
 
-{{/*
-Secret holding Django SECRET
-*/}}
 {{- define "yamtrack.secretName" -}}
 {{- if .Values.secret.existingSecret }}
 {{- .Values.secret.existingSecret }}
@@ -70,9 +52,6 @@ Secret holding Django SECRET
 {{- end }}
 {{- end }}
 
-{{/*
-PVC name
-*/}}
 {{- define "yamtrack.pvcName" -}}
 {{- if .Values.persistence.existingClaim }}
 {{- .Values.persistence.existingClaim }}
@@ -81,9 +60,6 @@ PVC name
 {{- end }}
 {{- end }}
 
-{{/*
-Fail fast on missing required config.
-*/}}
 {{- define "yamtrack.validate" -}}
 {{- if and (not .Values.redis.url) (not .Values.redis.existingSecret) }}
 {{- fail "Yamtrack requires Redis. Set redis.url or redis.existingSecret." }}
@@ -121,9 +97,6 @@ Fail fast on missing required config.
 {{- end }}
 {{- end }}
 
-{{/*
-Application environment (secrets + structured settings).
-*/}}
 {{- define "yamtrack.env" -}}
 - name: SECRET
   valueFrom:

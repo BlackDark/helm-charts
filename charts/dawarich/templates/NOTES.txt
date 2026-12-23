@@ -65,10 +65,10 @@ NEXT STEPS:
    helm upgrade dawarich dawarich/dawarich -f values.yaml
 
 For complete documentation and setup options, see:
-https://github.com/marbaced/helm-charts/blob/main/charts/dawarich/README.md
+https://github.com/BlackDark/helm-charts/blob/main/charts/dawarich/README.md
 
-MIGRATION GUIDE:
-See: https://github.com/marbaced/helm-charts/blob/main/MIGRATION.md
+Migrating from the Bitnami subcharts (chart < 0.2.0):
+https://github.com/BlackDark/helm-charts/blob/main/charts/dawarich/README.md#migration-from-bitnami-subcharts
 
 
 
