@@ -6,7 +6,7 @@ image:
   repository: ghcr.io/fuzzygrim/yamtrack
   pullPolicy: IfNotPresent
   # Overrides the image tag whose default is the chart appVersion.
-  tag: "@sha256:78497b454b2b52d3b1062f6fd238351d714cff0895db4369e49ace36f4622e75"
+  tag: "@sha256:c45b8057eee7f924871edb67463ceab012707a666516be32c5f5ec043ccf19f6"
 
 imagePullSecrets: []
 nameOverride: ""
